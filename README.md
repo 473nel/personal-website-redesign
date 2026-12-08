@@ -1,45 +1,72 @@
-# Personal Website
+# Personal Website — Johnel Murray
+
+**Assignment:** Personal Website Redesign Using HTML, CSS and GitHub
+
+## Submission Links
+
+| Submission item | Value |
+| --- | --- |
+| GitHub repository URL | https://github.com/473nel/personal-website-redesign |
+| Redesign branch | `redesign/personal-website-redesign` |
+| GitHub Pages URL | https://473nel.github.io/personal-website-redesign/ |
+| Pull Request into `main` | [#1 — merged](https://github.com/473nel/personal-website-redesign/pull/1) |
 
 ## Description
-A personal website for Johnel Murray with a hero, About, Projects and Contact sections. It started as a plain HTML page, became responsive in the CSS assignment, gained five JavaScript features in the JavaScript assignment, and was then restyled with a calmer, Apple-inspired interface and gentle animations.
+
+A personal website for Johnel Murray with a hero, About, Projects and Contact
+sections. It started as a plain HTML page, became responsive in the CSS
+assignment, gained five JavaScript features in the JavaScript assignment, and
+was then rebuilt with a calmer, Apple-inspired interface and gentle animation.
+
+## Summary of the Redesign
+
+- Replaced the old stacked layout with an editorial structure: a large hero,
+  numbered section labels (01, 02, 03), rules between sections and a footer row.
+- Added a sticky "glass" navigation bar that blurs the content behind it and
+  keeps the links reachable on every screen size.
+- Reworked every colour into a CSS custom property so the whole page can switch
+  to a dark theme by changing one attribute on `<html>`.
+- Replaced the stock project images with custom SVG artwork stored in the
+  repository, and added one photograph hosted online (credited below).
+- Added motion that respects the visitor: scroll reveal, counting statistics,
+  drifting hero glow and a light parallax, all disabled under
+  `prefers-reduced-motion: reduce`.
+- Added five JavaScript features (theme toggle, live clock, project filter,
+  form validation with a character counter, back to top) plus scroll spy,
+  draft autosave and a copy email button.
 
 ## Technologies Used
+
 - HTML5 (semantic elements and ARIA attributes)
 - CSS3 (custom properties, grid, flexbox, media queries, transitions, keyframes)
-- JavaScript (external file, DOM, events, `IntersectionObserver`, `requestAnimationFrame`, `localStorage`, Clipboard API)
-- Git and GitHub
+- JavaScript (external file, DOM, events, `IntersectionObserver`,
+  `requestAnimationFrame`, `localStorage`, Clipboard API)
+- Git and GitHub (feature branches, commits, Pull Requests, merging)
 
-## Visual Design
-- One accent colour (blue), soft greys and lots of space, in the style of the Apple website.
-- A sticky "glass" navigation bar that blurs the content behind it.
-- An editorial hero: large display type, two clear buttons, small corner captions and two hairline rules that frame the composition.
-- Numbered section labels (01, 02, 03) so the page reads like a magazine spread.
-- Rounded cards with a soft shadow and a light top edge; they lift slightly and their artwork zooms when hovered.
-- Custom SVG artwork for every project, so the page is consistent, fast and works offline.
-- A footer row with the monogram, copyright, section links and a "Back to top" link.
-- A full dark theme that switches instantly and is remembered.
+## Local and Online Images
 
-## JavaScript Enhancements
-1. **Dark / light mode toggle** – a button in the navigation switches the whole site between a light and a dark theme. The choice is saved in `localStorage` and the first visit follows the operating system setting.
-2. **Live clock and greeting** – the hero shows the current time, updated every second, with a greeting that changes with the hour.
-3. **Project search filter** – typing in the search box filters the project cards by keyword. A live label reports how many match, and a "no results" message is created and removed with JavaScript.
-4. **Contact form with validation and character counter** – the message box counts down from 300 characters. On submit each invalid field gets an error message created in JavaScript, and a valid message is added to a list below the form (nothing is sent to a server).
-5. **Back to top button** – created by JavaScript, inserted into the page, faded in after 250 pixels of scrolling and scrolls smoothly to the top when clicked.
+The brief asks for images stored locally **and** at least one image hosted
+externally.
 
-## Animation Polish
-6. **Scroll reveal** – an `IntersectionObserver` adds a class when a section scrolls into view, and CSS fades and lifts it into place. Elements are only watched once, so the effect does not loop.
-7. **Animated statistics** – the three numbers in the About section count up from zero with `requestAnimationFrame` and an ease-out curve the first time they are seen.
-8. **Drifting hero glow** – two large blurred circles behind the hero breathe in and out over 19 and 25 seconds, giving the page quiet movement instead of a static gradient.
-9. **Hero parallax** – while scrolling, the title moves at `0.12 × scroll` and the corner captions at `0.24 × scroll`, capped at 600 pixels. The calculation runs inside `requestAnimationFrame` so it only happens once per frame.
+**Local images** — stored in `images/` and referenced with relative paths:
+`favicon.svg`, `profile.svg`, `project-website.svg`,
+`project-javascript.svg`, `project-css.svg`.
 
-All animation is disabled automatically for visitors who turn on "reduce motion" in their operating system.
+**Online image** — the photograph in the About section is *not* in this
+repository. It is requested by absolute URL from StockSnap:
 
-## Extra Interactions
-10. **Scroll spy navigation** – an `IntersectionObserver` with a narrow middle band marks the nav link for the section currently being read, using `aria-current` so assistive technology gets the same cue.
-11. **Draft autosave** – while the visitor types, the contact form is stored as JSON in `localStorage` (debounced by 350 ms). Reloading the page brings the draft back, and sending the message clears it.
-12. **Copy email button** – `navigator.clipboard.writeText()` copies the address, with an `execCommand("copy")` fallback for plain `http` pages. The button changes to "Copied" for a moment and a live region announces the result.
+`https://cdn.stocksnap.io/img-thumbs/960w/LN6R5UCTUE.jpg`
 
-## Folder Structure
+**Credit / licence:** "Office Work" by **Markus Spiske**, StockSnap.io,
+released under **CC0 1.0** (public domain dedication), so attribution is not
+required but is given in the caption and here.
+Source page: https://stocksnap.io/photo/office-work-LN6R5UCTUE
+
+The SVG artwork, the favicon and the profile illustration were drawn for this
+project, so they need no third-party credit.
+
+## Directory Structure
+
 ```
 personal-website-redesign/
 ├── index.html
@@ -56,16 +83,78 @@ personal-website-redesign/
     └── project-website.svg
 ```
 
+CSS lives in one external stylesheet, JavaScript in one external file, all
+local images in `images/`, and every path is relative so the site works from a
+folder, from GitHub Pages or from a local file.
+
 ## How to Run
-1. Clone or download this repository.
-2. Open `index.html` in any modern web browser.
-3. No build tools or internet connection are needed; every image is stored in the repository.
 
-## GitHub Pages
-https://473nel.github.io/personal-website-redesign/
+1. Clone the repository: `git clone https://github.com/473nel/personal-website-redesign.git`
+2. Open `index.html` in any modern browser, **or** visit the GitHub Pages URL.
+3. There is no build step. One photograph is loaded from the internet, so the
+   About section needs a connection; everything else works offline.
 
-## Responsive Testing
-Checked at mobile (390px), tablet (768px) and desktop (1280px). Navigation collapses to the monogram and theme button on small screens, the project cards go from one column to two and then three, and the contact section stacks into a single column.
+## Responsive Design Approach
+
+The layout is mobile-first. The base styles describe a single column, then two
+breakpoints add width: 600px for tablets and 1024px for laptops and desktops.
+Spacing and type scale use `clamp()` so headings breathe on large screens
+without a separate rule for every width. The About grid goes from one column to
+two, the project cards from one column to three, and the navigation shrinks to
+the monogram plus the theme button on phones. Images are fluid (`width: 100%`
+with an intrinsic `aspect-ratio`), so nothing overflows and no horizontal
+scrollbar appears.
+
+Checked at 390px (mobile), 768px (tablet) and 1440px (desktop) in the browser
+devices toolbar, with screenshots included in the submission.
+
+## JavaScript Enhancements
+
+1. **Dark / light mode toggle** — a button in the navigation switches the site
+   between a light and a dark theme. The choice is saved in `localStorage` and
+   the first visit follows the operating system setting.
+2. **Live clock and greeting** — the hero shows the current time, updated every
+   second, with a greeting that changes with the hour.
+3. **Project search filter** — typing in the search box filters the project
+   cards by keyword, with a live result count and a "no results" message.
+4. **Contact form with validation and character counter** — the message box
+   counts down from 300 characters, invalid fields get an error message, and a
+   valid message is added to a list below the form (nothing is sent anywhere).
+5. **Back to top button** — created by JavaScript, faded in after 250 pixels of
+   scrolling and scrolls smoothly to the top.
+6. **Scroll spy** — an `IntersectionObserver` marks the nav link for the section
+   currently being read, using `aria-current`.
+7. **Draft autosave** — the contact form is stored in `localStorage` while you
+   type (debounced by 350ms) and restored after a reload.
+8. **Copy email button** — copies the address with the Clipboard API and an
+   `execCommand("copy")` fallback.
 
 ## Reflection
-For the final version of this website I wanted it to look and feel calmer, so I rebuilt the layout around one accent colour, large type and plenty of space. I learned a lot about CSS custom properties: because every colour is a variable, the dark theme only needs one attribute changed on the `<html>` element. The sticky navigation uses `backdrop-filter` to blur the content behind it, which I had only seen on Apple's site before. On the JavaScript side, the biggest new idea was `IntersectionObserver`. Instead of checking `scrollY` on every scroll event, it tells me exactly when a section enters the screen. I reused it twice: to fade sections in and to start the counting animation. The counting uses `requestAnimationFrame` and an ease-out curve, so the numbers slow down as they reach the target, and the scroll spy uses the same observer with a narrow band in the middle of the window. Two smaller jobs taught me about state and the browser: the form saves a draft in `localStorage` while I type and restores it after a refresh, and the copy button uses the Clipboard API with an older fallback. Both needed careful error handling, because storage and the clipboard can be blocked. The hardest part was keeping everything accessible while adding motion, which is why animations stop for reduced motion and the skip link and focus outlines remain. Testing in the console and at three screen sizes caught the small problems before they reached the live site.
+
+The redesign taught me that structure comes before decoration. My first attempt
+was a `div` for every block, so I rewrote the page with `header`, `nav`, `main`,
+`section`, `article`, `figure` and `footer`, and the CSS became shorter because
+each element already said what it was. The hardest part was the theme toggle:
+getting the dark colours consistent meant moving every colour into a custom
+property, which felt like extra work until I saw that the whole palette changes
+by setting one attribute on `<html>`. Responsiveness was the other lesson. My
+cards fitted my laptop but overflowed at 390px, and fixing it with `clamp()`,
+`grid` and fluid images was more reliable than writing a rule per element.
+
+GitHub changed how I worked. Instead of editing `main`, I created the branch
+`redesign/personal-website-redesign`, committed in small steps with messages
+that describe the change, and opened a Pull Request to `main`. Reading the diff
+in the Pull Request showed problems I had missed in the editor, and merging put
+the work on `main` in one clear step. I now check out a branch before starting
+any change.
+
+## Git Workflow Used
+
+1. `git checkout -b redesign/personal-website-redesign`
+2. Small commits grouped by purpose, for example
+   `feat: rebuild page with hero, glass navigation and card layout`,
+   `style: restyle site with theme variables, cards and motion`,
+   `feat: add scroll reveal and animated statistics`,
+   `docs: document the new design and animations`.
+3. `git push -u origin redesign/personal-website-redesign`
+4. Pull Request #1 opened against `main`, reviewed, and **merged**.
