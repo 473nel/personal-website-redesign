@@ -532,6 +532,8 @@ function initScrollSpy() {
   }
 
   var items = [];
+  // Sections that are currently inside the observer's band.
+  var visible = new Set();
 
   links.forEach(function (link) {
     var section = document.querySelector(link.getAttribute("href"));
@@ -556,9 +558,20 @@ function initScrollSpy() {
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
+        visible.add(entry.target);
         setActive(entry.target);
+      } else {
+        visible.delete(entry.target);
       }
     });
+
+    // The band is only tall enough for one section, and it is empty while the
+    // hero is on screen or at the very top of the page. When nothing is being
+    // read, no link should look current, so the last one is cleared here
+    // instead of staying highlighted after a scroll back to the top.
+    if (visible.size === 0) {
+      setActive(null);
+    }
   }, { rootMargin: "-45% 0px -50% 0px" });
 
   items.forEach(function (item) {
