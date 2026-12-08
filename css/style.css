@@ -532,6 +532,48 @@ html[data-theme="dark"] .hero-glow {
   color: var(--muted);
 }
 
+/* ---------- Online image (About) ----------
+   One photograph is hosted online and loaded by URL, while the rest of the
+   artwork is local SVG. It sits in a narrow measure so the framing still
+   reads as editorial rather than as a stock banner. */
+.studio-band {
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  max-width: 720px;
+}
+
+.studio-band img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface-soft);
+  box-shadow: var(--card-shadow);
+}
+
+.studio-band figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* The credit line is smaller than the caption it belongs to. */
+.studio-band .credit {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.studio-band .credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ---------- Projects ---------- */
 .filter-row {
   display: grid;
