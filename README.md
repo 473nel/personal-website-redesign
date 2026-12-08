@@ -75,12 +75,16 @@ personal-website-redesign/
 │   └── style.css
 ├── js/
 │   └── script.js
-└── images/
-    ├── favicon.svg
-    ├── profile.svg
-    ├── project-css.svg
-    ├── project-javascript.svg
-    └── project-website.svg
+├── images/
+│   ├── favicon.svg
+│   ├── profile.svg
+│   ├── project-css.svg
+│   ├── project-javascript.svg
+│   └── project-website.svg
+└── screenshots/
+    ├── desktop-1440.png
+    ├── tablet-768.png
+    └── mobile-390.png
 ```
 
 CSS lives in one external stylesheet, JavaScript in one external file, all
@@ -107,6 +111,18 @@ scrollbar appears.
 
 Checked at 390px (mobile), 768px (tablet) and 1440px (desktop) in the browser
 devices toolbar, with screenshots included in the submission.
+
+## Screenshots
+
+Full-page captures of the live GitHub Pages site, taken on 8 December 2026 at
+the three screen widths the brief asks for:
+
+- [Desktop — 1440 px](screenshots/desktop-1440.png)
+- [Tablet — 768 px](screenshots/tablet-768.png)
+- [Mobile — 390 px](screenshots/mobile-390.png)
+
+They are stored in `screenshots/` so they can be opened from the repository
+without downloading anything.
 
 ## JavaScript Enhancements
 
